@@ -28,6 +28,24 @@ npm run preview # 本地预览 dist/
 
 `vite.config.ts` 已设置 `base: './'`，`dist/` 可直接放到 GitHub Pages 等任意子目录。路由使用 HashRouter，刷新不会 404。
 
+## 发布到 GitHub Pages
+
+仓库已配置 `npm run deploy`（基于 `gh-pages` 工具）。流程：
+
+```bash
+npm run build    # 先生成最新 dist/
+npm run deploy   # 把 dist/ 发布到 gh-pages 分支
+```
+
+首次发布需要到 GitHub 仓库的 Settings → Pages，把 Source 设为 **Deploy from a branch**，分支选 `gh-pages`、目录选 `/ (root)`，保存后站点即可访问。若本机需代理才能访问 github.com，先在 PowerShell 里设置：
+
+```powershell
+$env:HTTPS_PROXY='http://127.0.0.1:7890'
+npm run deploy
+```
+
+线上地址形如 `https://<用户名>.github.io/<仓库名>/`。
+
 ## 目录与素材替换
 
 - `src/data/products.ts` — 商品数据（id、门店、名称、价格、尺码、平铺实测、成色、瑕疵、描述、图片、在售状态、试穿示例）
