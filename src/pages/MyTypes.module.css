@@ -1,0 +1,136 @@
+.page {
+  padding: 20px 20px 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px 0 4px;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 14px;
+  margin-top: 14px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 56px 24px;
+}
+
+.emptyIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--fog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.emptyText {
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 270px;
+}
+
+.insight {
+  position: relative;
+  margin-top: 26px;
+  border-radius: 24px;
+  background: var(--surface);
+  padding: 22px 20px 20px;
+  overflow: hidden;
+}
+
+.insightOrb {
+  position: absolute;
+  right: -22px;
+  top: -22px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: var(--fog);
+  opacity: 0.9;
+}
+
+.insightLabel {
+  position: relative;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brick);
+  margin: 0;
+}
+
+.insightTitle {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 8px 0 0;
+  padding-right: 92px;
+}
+
+.insightText {
+  position: relative;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+
+.tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cta {
+  position: relative;
+  margin-top: 18px;
+}

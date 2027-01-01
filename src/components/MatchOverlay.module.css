@@ -1,0 +1,176 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: rgba(33, 30, 27, 0.28);
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: var(--warm-white);
+  overflow: hidden;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  animation: rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  height: 40px;
+}
+
+.headline {
+  margin: 6px 0 2px;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.02;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.headline em {
+  font-style: normal;
+  color: var(--brick);
+}
+
+.sub {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 390px;
+  margin-top: 10px;
+}
+
+.avatar {
+  position: absolute;
+  left: 4px;
+  top: 74px;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--warm-white);
+  box-shadow: 0 12px 30px rgba(33, 30, 27, 0.18);
+  z-index: 2;
+}
+
+.product {
+  position: absolute;
+  right: 4px;
+  top: 28px;
+  width: 252px;
+  height: 388px;
+  object-fit: cover;
+  border-radius: 22px;
+  transform: rotate(4deg);
+  box-shadow: 0 18px 40px rgba(33, 30, 27, 0.22);
+  z-index: 1;
+}
+
+.flame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 107px;
+  transform: translate(-50%, -58%) rotate(-6deg);
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(180, 80, 57, 0.35));
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop {
+  from {
+    transform: translate(-50%, -58%) rotate(-6deg) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -58%) rotate(-6deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.nameTag {
+  position: absolute;
+  left: 8px;
+  bottom: 18px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tryon {
+  align-self: center;
+  color: var(--brick);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+@media (max-height: 720px) {
+  .stage {
+    min-height: 320px;
+  }
+  .product {
+    height: 320px;
+    width: 208px;
+  }
+  .avatar {
+    width: 112px;
+    height: 112px;
+    top: 64px;
+  }
+  .headline {
+    font-size: 32px;
+  }
+}

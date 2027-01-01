@@ -1,0 +1,24 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(251, 249, 245, 0.9);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(33, 30, 27, 0.1);
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.button:active {
+  transform: scale(0.9);
+}
+
+.button.active {
+  color: var(--brick);
+}
+
+.button.active svg {
+  fill: currentColor;
+}
